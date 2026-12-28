@@ -1,4 +1,4 @@
-{% load cms_tags sekizai_tags i18n menu_tags compress thumbnail static %}
+{% load cms_tags djangocms_alias_tags sekizai_tags i18n menu_tags compress thumbnail static %}
 <header>
     <div class="header" x-data="{ showApointmentBox: false }">
         <div class="container">
@@ -56,7 +56,7 @@
             </nav>
 
             <div class="d-none" :class="{ 'd-flex': showApointmentBox, 'd-none' : !showApointmentBox }">
-                {% static_placeholder "appointmentform" %}
+                {% static_alias "appointmentform" %}
             </div>
         </div>
     </div>

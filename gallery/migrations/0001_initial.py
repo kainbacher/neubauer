@@ -3,7 +3,7 @@
 from django.conf import settings
 from django.db import migrations, models
 import django.db.models.deletion
-import djangocms_text_ckeditor.fields
+import djangocms_text.fields
 import filer.fields.image
 
 
@@ -33,7 +33,7 @@ class Migration(migrations.Migration):
             name='Image',
             fields=[
                 ('id', models.AutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('title', djangocms_text_ckeditor.fields.HTMLField(blank=True, null=True, verbose_name='Title')),
+                ('title', djangocms_text.fields.HTMLField(blank=True, null=True, verbose_name='Title')),
                 ('position', models.PositiveIntegerField(blank=True, null=True, verbose_name='Position')),
                 ('gallery', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='gallery', to='gallery.Gallery')),
                 ('image', filer.fields.image.FilerImageField(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, related_name='gallery_image', to=settings.FILER_IMAGE_MODEL)),

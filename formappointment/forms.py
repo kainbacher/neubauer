@@ -1,11 +1,11 @@
 from django import forms
 from django.core.mail import EmailMessage, EmailMultiAlternatives
 from django.template.loader import render_to_string
-from django.utils.translation import ugettext_lazy as _
+from django.utils.translation import gettext_lazy as _
 from django.conf import settings
-from captcha.fields import ReCaptchaField
-# from captcha.widgets import ReCaptchaV2Checkbox
-from captcha.widgets import ReCaptchaV3
+from django_recaptcha.fields import ReCaptchaField
+# from django_recaptcha.widgets import ReCaptchaV2Checkbox
+from django_recaptcha.widgets import ReCaptchaV3
 
 
 class Formular(forms.Form):

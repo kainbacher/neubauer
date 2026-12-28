@@ -2,7 +2,7 @@
 
 from django.db import migrations, models
 import django.db.models.deletion
-import djangocms_text_ckeditor.fields
+import djangocms_text.fields
 
 
 class Migration(migrations.Migration):
@@ -19,9 +19,9 @@ class Migration(migrations.Migration):
             fields=[
                 ('cmsplugin_ptr', models.OneToOneField(auto_created=True, on_delete=django.db.models.deletion.CASCADE, parent_link=True, primary_key=True, related_name='formappointment_appointmentform', serialize=False, to='cms.CMSPlugin')),
                 ('receiver_email', models.EmailField(max_length=254, verbose_name='receiver email')),
-                ('sent_message', djangocms_text_ckeditor.fields.HTMLField(blank=True, help_text='this message is shown when the user has sent the form', verbose_name='send mesage')),
+                ('sent_message', djangocms_text.fields.HTMLField(blank=True, help_text='this message is shown when the user has sent the form', verbose_name='send mesage')),
                 ('email_subject', models.CharField(blank=True, max_length=255, null=True, verbose_name='Email Subject')),
-                ('email_text', djangocms_text_ckeditor.fields.HTMLField(blank=True, help_text='this message is shown in the email the user gets', verbose_name='email_text')),
+                ('email_text', djangocms_text.fields.HTMLField(blank=True, help_text='this message is shown in the email the user gets', verbose_name='email_text')),
             ],
             options={
                 'verbose_name': 'Appointment form',

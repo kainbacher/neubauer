@@ -4,7 +4,7 @@ from os import path
 
 # import re
 # import pprint
-from django.utils.translation import ugettext_lazy as _
+from django.utils.translation import gettext_lazy as _
 
 
 BASE_DIR = path.dirname(path.abspath(__file__))
@@ -55,7 +55,9 @@ LANGUAGES = (
     # ('fr', gettext('FR')),
 )
 USE_I18N = True
-USE_L10N = True
+
+# Keep 32-bit integer primary keys for existing tables.
+DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
 # USE_TZ = True
 
 
@@ -69,7 +71,6 @@ STATICFILES_FINDERS = (
     "django.contrib.staticfiles.finders.FileSystemFinder",
     "django.contrib.staticfiles.finders.AppDirectoriesFinder",
     "compressor.finders.CompressorFinder",
-    "djangobower.finders.BowerFinder",
 )
 
 STATICFILES_DIRS = (os.path.join(BASE_DIR, "static"),)
@@ -83,12 +84,13 @@ MIDDLEWARE = (
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.contrib.sites.middleware.CurrentSiteMiddleware",
-    # 'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    "cms.middleware.utils.ApphookReloadMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "cms.middleware.language.LanguageCookieMiddleware",
     "cms.middleware.user.CurrentUserMiddleware",
     "cms.middleware.page.CurrentPageMiddleware",
+    "cms.middleware.utils.ApphookReloadMiddleware",
     "cms.middleware.toolbar.ToolbarMiddleware",
-    # 'cms.middleware.language.LanguageCookieMiddleware',
+    "common.middleware.HiddenPageMiddleware",
 )
 
 ROOT_URLCONF = "neubauer.urls"
@@ -108,22 +110,22 @@ INSTALLED_APPS = (
     "django.contrib.messages",
     "django_extensions",
     "compressor",
-    "compat",
-    "djangocms_text_ckeditor",
+    "djangocms_text",
     "mptt",
     "cms",
     "treebeard",
     "menus",
     "sekizai",
-    "captcha",
+    "parler",
+    "django_recaptcha",
     "filer",
     "easy_thumbnails",
-    "djangobower",
     "common",
     "column",
     "spacer",
     "djangocms_link",
     "djangocms_picture",
+    "djangocms_alias",
     "hero",
     "card",
     "contact",
@@ -194,6 +196,14 @@ CMS_PLACEHOLDER_CONF = {
     },
 }
 
+CMS_CONFIRM_VERSION4 = True
+# Frontend toolbar login via ?edit, as in django CMS 3 (CMS 5 default: ?toolbar_on)
+CMS_TOOLBAR_URL__ENABLE = "edit"
+# The CMS toolbar opens admin pages in iframes (sideframe, modals); Django's default is DENY.
+X_FRAME_OPTIONS = "SAMEORIGIN"
+# "Login required" CMS pages (the former unpublished pages) answer 404 for visitors,
+# see common.middleware.HiddenPageMiddleware.
+LOGIN_URL = "/admin/login/"
 # CMS_PERMISSION = True
 
 CMS_LANGUAGES = {
@@ -224,93 +234,23 @@ DJANGOCMS_LINK_TEMPLATES = [
     ("button", _("Button")),
 ]
 
-CKEDITOR_SETTINGS = {
-    "contentsCss": "%scss/rte.min.css" % (STATIC_URL),
-    "language": "{{ language }}",
-    "height": "500",
-    "toolbar_CMS": [
-        [
-            "Bold",
-            "Italic",
-            "Underline",
-            "-",
-            "Subscript",
-            "Superscript",
-            "-",
-            "RemoveFormat",
-        ],
-        ["JustifyLeft", "JustifyCenter", "JustifyRight"],
-        [
-            "NumberedList",
-            "BulletedList",
-        ],
-        ["Format", "Styles"],
-        ["cmsplugins", "-", "ShowBlocks"],
-        ["Undo", "Redo"],
-        ["PasteFromWord"],
-        # ['TextColor', 'BGColor', '-', 'PasteText', 'PasteFromWord'],
-        # ['Maximize', ''],
-        ["Source"],
-    ],
-    "toolbar_HTMLField": [
-        [
-            "Bold",
-            "Italic",
-            "Underline",
-            "-",
-            "Subscript",
-            "Superscript",
-            "-",
-            "RemoveFormat",
-        ],
-        ["JustifyLeft", "JustifyCenter", "JustifyRight"],
-        [
-            "NumberedList",
-            "BulletedList",
-        ],
-        ["Format", "Styles"],
-        ["Link", "Unlink"],
-        ["ShowBlocks"],
-        ["Undo", "Redo"],
-        ["PasteFromWord"],
-        # ['TextColor', 'BGColor', '-', 'PasteText', 'PasteFromWord'],
-        # ['Maximize', ''],
-        ["Source"],
-    ],
-    "skin": "moono-lisa",
-    "stylesSet": [
+# Text plugin (djangocms-text): keep classes used by existing content (prehaeder, lead, ...).
+TEXT_ADDITIONAL_ATTRIBUTES = {"*": {"class", "style"}}
+
+TEXT_EDITOR_SETTINGS = {
+    # Styles from the former CKEditor "Styles" menu, used by existing content.
+    "inlineStyles": [
         {"name": "Pre Header", "element": "span", "attributes": {"class": "prehaeder"}},
-        {
-            "name": "Span: Überschrift 1",
-            "element": "span",
-            "attributes": {"class": "h1"},
-        },
-        {
-            "name": "Span: Überschrift 2",
-            "element": "span",
-            "attributes": {"class": "h2"},
-        },
-        {
-            "name": "Span: Überschrift 3",
-            "element": "span",
-            "attributes": {"class": "h3"},
-        },
+        {"name": "Span: Überschrift 1", "element": "span", "attributes": {"class": "h1"}},
+        {"name": "Span: Überschrift 2", "element": "span", "attributes": {"class": "h2"}},
+        {"name": "Span: Überschrift 3", "element": "span", "attributes": {"class": "h3"}},
         {"name": "Text groß", "element": "span", "attributes": {"class": "lead"}},
         {"name": "Text klein", "element": "span", "attributes": {"class": "small"}},
     ],
-    "format_tags": "h1;h2;h3;h4;h5;p"
-    # 'allowedContent': 'h1;h2;h3;h4;p;span;ul;li;ol;a;strong;em;sup;sub;br'
 }
 
-BOWER_COMPONENTS_ROOT = STATIC_ROOT
-BOWER_INSTALLED_APPS = (
-    "bootstrap#5.0.1",
-    "jquery#3.6.0",
-    "matchHeight#0.7.2",
-    "css-hamburgers",
-    # 'slick-carousel#1.8.1',  # http://kenwheeler.github.io/slick/
-    # 'font-awesome',
-)
+# Third-party SCSS formerly installed via bower now lives in
+# neubauer/static/vendor/ (bootstrap 5.0.1, css-hamburgers 1.2.1).
 
 # wieder aktivieren
 TEST_RUNNER = "django.test.runner.DiscoverRunner"
@@ -321,4 +261,17 @@ FORCE_SCRIPT_NAME = ""
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
+# TLS ends at the hosting front proxy, so Django sees plain http behind it and
+# would reject the browser's https Origin header on every POST (login, forms).
+CSRF_TRUSTED_ORIGINS = [
+    "https://www.dr-neubauer.at",
+    "https://dr-neubauer.at",
+]
+
 from .settings_local import *
+
+if DEBUG:
+    # Cookies ignore the port: other local Django projects on localhost would
+    # overwrite "sessionid" and log you out here. Live keeps the default names.
+    SESSION_COOKIE_NAME = "neubauer_sessionid"
+    CSRF_COOKIE_NAME = "neubauer_csrftoken"

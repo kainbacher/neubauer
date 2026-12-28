@@ -3,7 +3,7 @@
 from django.conf import settings
 from django.db import migrations, models
 import django.db.models.deletion
-import djangocms_text_ckeditor.fields
+import djangocms_text.fields
 import filer.fields.image
 
 
@@ -22,7 +22,7 @@ class Migration(migrations.Migration):
             fields=[
                 ('cmsplugin_ptr', models.OneToOneField(auto_created=True, on_delete=django.db.models.deletion.CASCADE, parent_link=True, primary_key=True, related_name='card_card', serialize=False, to='cms.CMSPlugin')),
                 ('title', models.CharField(blank=True, max_length=255, null=True, verbose_name='Title H1')),
-                ('text', djangocms_text_ckeditor.fields.HTMLField(blank=True)),
+                ('text', djangocms_text.fields.HTMLField(blank=True)),
                 ('image', filer.fields.image.FilerImageField(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, related_name='card_image', to=settings.FILER_IMAGE_MODEL, verbose_name='Image')),
             ],
             options={

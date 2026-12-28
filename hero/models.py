@@ -1,8 +1,7 @@
 # -*- coding: utf-8 -*-
 from django.db import models
-from django.utils.translation import ugettext_lazy as _
+from django.utils.translation import gettext_lazy as _
 from cms.models import CMSPlugin
-from cms.models.fields import PlaceholderField
 from filer.fields.image import FilerImageField
 
 
@@ -43,9 +42,6 @@ class Hero(CMSPlugin):
         choices=IMAGE_HIGHT_CHOICES,
         default=IMAGE_HIGHT_CHOICES[0][0],
         max_length=50
-    )
-    content = PlaceholderField(
-        'content_hero'
     )
     TEMPLATE_CHOICES = (
         ('content-bottom', _('Content bottom')),

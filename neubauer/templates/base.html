@@ -1,6 +1,6 @@
 {% load cms_tags sekizai_tags i18n menu_tags compress thumbnail static %}{% get_current_language as LANGUAGE_CODE %}
 <!DOCTYPE html>
-<html>
+<html data-cms-theme="4" lang="{{ LANGUAGE_CODE|default:'de' }}">
 <head prefix="dcterms: http://purl.org/dc/terms/#">
     <meta charset="UTF-8" />
     <!--
@@ -20,8 +20,8 @@
     <meta name="robots" content="index, follow" />
 
     {# Emit a 'canonical' tag when the page is displayed on an alternate url #}
-    {% page_url request.current_page as current_url %}
-    {% if current_url %}<link rel="canonical" href="https://www.dr-neubauer.at{% page_url request.current_page %}{% block extra_cannonical_url %}{% endblock %}">{% endif %}
+    {% if request.current_page %}{% page_url request.current_page as current_url %}{% endif %}
+    {% if current_url %}<link rel="canonical" href="https://www.dr-neubauer.at{{ current_url }}{% block extra_cannonical_url %}{% endblock %}">{% endif %}
 
     <meta name="viewport" content="width=device-width, initial-scale=1">
     {% include "favicon.html" %}

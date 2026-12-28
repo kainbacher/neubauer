@@ -1,5 +1,5 @@
 from django.apps import AppConfig
 
 
-class FormappintmentConfig(AppConfig):
-    name = 'formappintment'
+class FormappointmentConfig(AppConfig):
+    name = 'formappointment'

@@ -1,0 +1,16 @@
+{% comment %}Copy of cms/toolbar/structure.html (django CMS 5.1.3) with the legacy blue toolbar theme, see base.html. Check against the original when upgrading django CMS.{% endcomment %}
+{% load cms_tags cms_js_tags i18n sekizai_tags %}
+<!DOCTYPE html><html data-cms-theme="4" class="cms-overflow{% if not CMS_TEMPLATE %} cms-structure-mode-endpoint{% endif %}">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ object.title }}</title>
+    {% render_block "css" %}
+</head>
+<body>
+    {% cms_toolbar %}
+    {% render_block "js" %}
+    {% language cms_toolbar.toolbar_language %}
+        {% render_cms_structure_js cms_toolbar.structure_renderer object %}
+    {% endlanguage %}
+</body>
+</html>

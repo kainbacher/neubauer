@@ -1,4 +1,4 @@
-{% load cms_tags sekizai_tags i18n menu_tags compress thumbnail static %}
+{% load cms_tags djangocms_alias_tags sekizai_tags i18n menu_tags compress thumbnail static %}
 <footer class="footer pt-1 pt-md-4 pb-1 pb-md-2">
     <div class="container mt-2">
 
@@ -13,22 +13,22 @@
         <div class="row">
             <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0">
                 <div>
-                    {% static_placeholder "footer_column_1" %}
+                    {% static_alias "footer_column_1" %}
                 </div>
             </div>
             <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0">
                 <div>
-                    {% static_placeholder "footer_column_2" %}
+                    {% static_alias "footer_column_2" %}
                 </div>
             </div>
             <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0">
                 <div>
-                    {% static_placeholder "footer_column_3" %}
+                    {% static_alias "footer_column_3" %}
                 </div>
             </div>
             <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0">
                 <div>
-                    {% static_placeholder "footer_column_4" %}
+                    {% static_alias "footer_column_4" %}
                 </div>
             </div>
         </div>
@@ -41,7 +41,7 @@
                 <p>&copy; {% now "Y" %}, Zahnmedizinisches Institut Dr. Georg Neubauer GmbH</p>
             </div>
             <div class="col-12 col-md-6 text-md-end">
-                {% static_placeholder "footer_line" %}
+                {% static_alias "footer_line" %}
             </div>
         </div>
 
